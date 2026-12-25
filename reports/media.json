@@ -1,0 +1,74 @@
+[
+  {
+    "file": "reference/qwrp3lB-jkQ-BV1o341137mC.mp4",
+    "format": "H.264",
+    "width": 1108,
+    "height": 720,
+    "fps": 30,
+    "frames": 22034,
+    "seconds": 734.466,
+    "audio": false,
+    "bytes": 90596917,
+    "sha256": "47d8da8ec1f235a91b6e51b460c6f2634186de75f04336a34c7561545e1dd8fb"
+  },
+  {
+    "file": "artifacts/Genesis-Demo.mp4",
+    "format": "H.264",
+    "width": 1440,
+    "height": 900,
+    "fps": 30,
+    "frames": 930,
+    "seconds": 31.0,
+    "audio": false,
+    "bytes": 36042583,
+    "sha256": "00d5b15b7716c3a54784374b77b89491a0864d4f2e1202cb1cbef168cd6baac3"
+  },
+  {
+    "file": "artifacts/Genesis-15x.mp4",
+    "format": "H.264",
+    "width": 1440,
+    "height": 900,
+    "fps": 30,
+    "frames": 1800,
+    "seconds": 60.0,
+    "audio": false,
+    "bytes": 56645641,
+    "sha256": "5041412df65ddbea3f2889cfe0315d9ae1ffcbed9133845fb3f9e000759ecc4e"
+  },
+  {
+    "file": "artifacts/Genesis-Cycles.mp4",
+    "format": "H.264",
+    "width": 1440,
+    "height": 900,
+    "fps": 30,
+    "frames": 1800,
+    "seconds": 60.0,
+    "audio": false,
+    "bytes": 47073891,
+    "sha256": "4b745c1d1760c8aae543479b87405b2ef577886f2c8cd3c90d65e2183ffd98d8"
+  },
+  {
+    "file": "artifacts/Genesis-Trace.mp4",
+    "format": "H.264",
+    "width": 1440,
+    "height": 936,
+    "fps": 30,
+    "frames": 1800,
+    "seconds": 60.0,
+    "audio": false,
+    "bytes": 53531213,
+    "sha256": "40ac5c92d0c5b32a628a1011b2e278fba70c0df55ca1d48aef89f712e8b63ca0"
+  },
+  {
+    "file": "Genesis-Compare.mp4",
+    "format": "H.264",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "frames": 1800,
+    "seconds": 60.0,
+    "audio": false,
+    "bytes": 43635653,
+    "sha256": "7ffee3bfe3669629b23e79b05280a64a1045c80f6bfc30c04c3f252804280fcb"
+  }
+]

@@ -1,0 +1,306 @@
+[
+  {
+    "cfg": {
+      "seed": 7536,
+      "mode": "classic",
+      "start": "empty",
+      "green": 250,
+      "red": 17,
+      "backend": "auto",
+      "rescue": false,
+      "mutation": 0.7,
+      "light": 1.0,
+      "metabolism": 1,
+      "digestion": 2,
+      "fertility": 1.8,
+      "signals": true,
+      "sender": "all",
+      "profile": "",
+      "density": 0.6,
+      "cap_green": 750,
+      "cap_red": 50,
+      "feeding": 0.75
+    },
+    "backend": "CPU",
+    "seconds": 3600,
+    "final": [
+      750,
+      50
+    ],
+    "low": [
+      88,
+      17
+    ],
+    "generation": 177,
+    "births": 147487,
+    "kills": 146032,
+    "rescues": 0,
+    "added": 0
+  },
+  {
+    "cfg": {
+      "seed": 7536,
+      "mode": "classic",
+      "start": "empty",
+      "green": 250,
+      "red": 17,
+      "backend": "auto",
+      "rescue": false,
+      "mutation": 0.7,
+      "light": 1.0,
+      "metabolism": 1,
+      "digestion": 2,
+      "fertility": 1.8,
+      "signals": true,
+      "sender": "all",
+      "profile": "",
+      "density": 0.6,
+      "cap_green": 750,
+      "cap_red": 80,
+      "feeding": 0.75
+    },
+    "backend": "CPU",
+    "seconds": 3582,
+    "final": [
+      750,
+      0
+    ],
+    "low": [
+      12,
+      0
+    ],
+    "generation": 151,
+    "births": 139859,
+    "kills": 134867,
+    "rescues": 0,
+    "added": 0
+  },
+  {
+    "cfg": {
+      "seed": 7536,
+      "mode": "classic",
+      "start": "empty",
+      "green": 250,
+      "red": 17,
+      "backend": "auto",
+      "rescue": false,
+      "mutation": 0.7,
+      "light": 1.0,
+      "metabolism": 1,
+      "digestion": 2,
+      "fertility": 1.8,
+      "signals": true,
+      "sender": "all",
+      "profile": "",
+      "density": 0.6,
+      "cap_green": 750,
+      "cap_red": 110,
+      "feeding": 0.75
+    },
+    "backend": "CPU",
+    "seconds": 3600,
+    "final": [
+      750,
+      12
+    ],
+    "low": [
+      12,
+      3
+    ],
+    "generation": 172,
+    "births": 155330,
+    "kills": 147686,
+    "rescues": 0,
+    "added": 0
+  },
+  {
+    "cfg": {
+      "seed": 7536,
+      "mode": "classic",
+      "start": "empty",
+      "green": 250,
+      "red": 17,
+      "backend": "auto",
+      "rescue": false,
+      "mutation": 0.7,
+      "light": 1.0,
+      "metabolism": 1,
+      "digestion": 2,
+      "fertility": 1.8,
+      "signals": true,
+      "sender": "all",
+      "profile": "",
+      "density": 0.6,
+      "cap_green": 750,
+      "cap_red": 150,
+      "feeding": 0.75
+    },
+    "backend": "CPU",
+    "seconds": 1545,
+    "final": [
+      0,
+      150
+    ],
+    "low": [
+      0,
+      11
+    ],
+    "generation": 89,
+    "births": 47358,
+    "kills": 44715,
+    "rescues": 0,
+    "added": 0
+  },
+  {
+    "cfg": {
+      "seed": 88,
+      "mode": "classic",
+      "start": "empty",
+      "green": 250,
+      "red": 17,
+      "backend": "auto",
+      "rescue": false,
+      "mutation": 0.7,
+      "light": 1.0,
+      "metabolism": 1,
+      "digestion": 2,
+      "fertility": 1.8,
+      "signals": true,
+      "sender": "all",
+      "profile": "",
+      "density": 0.6,
+      "cap_green": 750,
+      "cap_red": 50,
+      "feeding": 0.75
+    },
+    "backend": "CPU",
+    "seconds": 856,
+    "final": [
+      750,
+      0
+    ],
+    "low": [
+      250,
+      0
+    ],
+    "generation": 30,
+    "births": 15036,
+    "kills": 14189,
+    "rescues": 0,
+    "added": 0
+  },
+  {
+    "cfg": {
+      "seed": 88,
+      "mode": "classic",
+      "start": "empty",
+      "green": 250,
+      "red": 17,
+      "backend": "auto",
+      "rescue": false,
+      "mutation": 0.7,
+      "light": 1.0,
+      "metabolism": 1,
+      "digestion": 2,
+      "fertility": 1.8,
+      "signals": true,
+      "sender": "all",
+      "profile": "",
+      "density": 0.6,
+      "cap_green": 750,
+      "cap_red": 80,
+      "feeding": 0.75
+    },
+    "backend": "CPU",
+    "seconds": 743,
+    "final": [
+      750,
+      0
+    ],
+    "low": [
+      250,
+      0
+    ],
+    "generation": 39,
+    "births": 29909,
+    "kills": 28877,
+    "rescues": 0,
+    "added": 0
+  },
+  {
+    "cfg": {
+      "seed": 88,
+      "mode": "classic",
+      "start": "empty",
+      "green": 250,
+      "red": 17,
+      "backend": "auto",
+      "rescue": false,
+      "mutation": 0.7,
+      "light": 1.0,
+      "metabolism": 1,
+      "digestion": 2,
+      "fertility": 1.8,
+      "signals": true,
+      "sender": "all",
+      "profile": "",
+      "density": 0.6,
+      "cap_green": 750,
+      "cap_red": 110,
+      "feeding": 0.75
+    },
+    "backend": "CPU",
+    "seconds": 795,
+    "final": [
+      128,
+      0
+    ],
+    "low": [
+      2,
+      0
+    ],
+    "generation": 56,
+    "births": 29662,
+    "kills": 28720,
+    "rescues": 0,
+    "added": 0
+  },
+  {
+    "cfg": {
+      "seed": 88,
+      "mode": "classic",
+      "start": "empty",
+      "green": 250,
+      "red": 17,
+      "backend": "auto",
+      "rescue": false,
+      "mutation": 0.7,
+      "light": 1.0,
+      "metabolism": 1,
+      "digestion": 2,
+      "fertility": 1.8,
+      "signals": true,
+      "sender": "all",
+      "profile": "",
+      "density": 0.6,
+      "cap_green": 750,
+      "cap_red": 150,
+      "feeding": 0.75
+    },
+    "backend": "CPU",
+    "seconds": 895,
+    "final": [
+      750,
+      0
+    ],
+    "low": [
+      32,
+      0
+    ],
+    "generation": 45,
+    "births": 27776,
+    "kills": 25993,
+    "rescues": 0,
+    "added": 0
+  }
+]

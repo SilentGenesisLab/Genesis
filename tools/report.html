@@ -1,0 +1,155 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genesis · 自然演化对照</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:30px 25px 60px;background:#0b1216;color:#dbe5eb;font:15px/1.7 "Segoe UI","Microsoft YaHei",sans-serif;max-width:1160px}
+header,.numbers,.links{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header{border-bottom:1px solid #304148;padding-bottom:17px;letter-spacing:2px;font-size:14px;color:#a5b4bc}
+header b{color:#a3fbb7}h1{font-size:clamp(23px,3.4vw,35px);line-height:1.4;margin:26px 0 9px}
+p{font-size:14px;color:#96aeb8;margin:8px 0 20px}h2{font-size:17px;margin-top:26px}
+button,select{border:1px solid #34434b;border-radius:7px;background:#141e23;font:inherit;padding:5px 10px;color:#bfced4;cursor:pointer}
+button:hover,button.active{color:#99ffb5;border-color:#76de91;background:#173327}
+#seeds{display:flex;gap:7px;flex-wrap:wrap}#seeds button{min-width:46px}
+section{padding:15px 20px;margin:20px 0;border:1px solid #2a393e;border-radius:13px;background:#0e181d}
+.numbers{justify-content:space-between;min-height:36px;font-size:14px;font-variant-numeric:tabular-nums}
+.numbers b{font:20px Consolas,monospace}
+.green{color:#73ee94}.red{color:#ff7579}
+svg{display:block;width:100%;touch-action:none}
+table{width:100%;font-variant-numeric:tabular-nums;font-size:14px;border-collapse:collapse;text-align:right;white-space:nowrap}
+td,th{padding:10px 8px;border-bottom:1px solid #23333c}th{font-weight:500;color:#92a6af}
+td:first-child,th:first-child{text-align:left}
+tr{cursor:pointer}tr:hover,tr.active{background:#15322a}
+.links{margin-top:26px}a{color:#a1f7b5;text-decoration:none}a:hover{text-decoration:underline}
+#status{color:#b0c0c7;margin:6px 0;font-size:14px}
+@media(max-width:650px){body{padding:15px 10px}section{padding:12px 8px}.numbers{gap:6px;font-size:12px}.numbers b{font-size:15px}}
+</style>
+<header><b>GENESIS</b> 数字生命实验室　 /　V1.0</header>
+<h1>相同的规则，12 个世界会走向哪里？</h1>
+<p>起点均为 1,000 个绿球和 100 个红球，神经网络从零连接开始，关闭自动回补。每个世界运行至首个种族灭绝或仿真达到 16 分钟。选择种子或表格行可查看每秒数据。</p>
+<div id="seeds"></div>
+<section>
+<div class="numbers"><b id="time"></b><span class="green">生产者　<b id="green"></b></span><span class="red">消费者　<b id="red"></b></span><span>最高代数　<b id="gen"></b></span></div>
+<svg id="plot" viewBox="0 0 1040 320"></svg><div id="status"></div>
+</section>
+<h2>所有种子的终止状态</h2><p id="summary"></p>
+<div style="overflow:auto"><table><thead><tr><th>种子</th><th>时间</th><th>生产者</th><th>消费者</th><th>最高代数</th><th>累计捕食</th><th>平均连接</th><th>终止原因</th></tr></thead><tbody></tbody></table></div>
+<p>种子 10 是看过结果后选取的展示样本。它在 14:00 时检测到红球归零，参考片画面约在 14:24 起看不到成形的红球。规则与初始参数由画面估计，样本无法证明两套模型在统计上相同。表内时间均为仿真时间。</p>
+<h2>改变消费者容量，种群能共存多久？</h2>
+<p>改用「视频开局 → 种群消长」的生存规则。每组从 250 绿、17 红开始，绿球上限 750。新建世界时展开「设置种群容量」可以复跑。运行至任一方先归零或达到 60 分钟，所有组都关闭回补，没有手动投放。</p>
+<div style="overflow:auto"><table><thead><tr><th>种子</th><th>红球上限</th><th style="min-width:205px">观测时间</th><th>生产者</th><th>消费者</th><th>最高代数</th><th>终止原因</th></tr></thead><tbody id="endurance"></tbody></table></div>
+<p id="coexist"></p><h2>演化后的个体在哪些条件下有优势？</h2>
+<p>选择 6 个未用于构建基因库的随机种子。每对实验只替换一方的基因，对手、位置、方向和初始能量相同。每组 20 个仿真秒，进度归零并降低分裂速率，所有实验均未发生分裂。表中为 6 对实验的均值。点击表格行可查看每个种子的变化。</p>
+<div style="overflow:auto"><table><thead><tr><th>比较指标</th><th>随机网络</th><th>演化基因库</th><th>升高组数</th></tr></thead><tbody id="contests"></tbody></table></div>
+<p id="deltas"></p>
+<h2>发出信号能帮助捕食吗？</h2>
+<p>四种通信条件共享同一批扩展生态基因、初始能量与位置，运行 30 个仿真秒。每组从 1,000 绿、100 红开始，零分裂、零回补。选择种子可以从均值切换到配对的原始结果。</p>
+<select id="signalSeed" aria-label="通信实验种子"><option value="">全部 6 组均值</option></select>
+<div style="overflow:auto"><table><thead><tr><th>允许发信</th><th>绿球存活</th><th>红球存活</th><th>捕食次数</th><th>红球平均速度</th></tr></thead><tbody id="channels"></tbody></table></div>
+<p>通信关闭与全部开启相比，第二次感知时每组 100 个红球的速度或转向网络输出均发生了变化，绿球则没有直接变化。30 秒后，开启通信的组里红球平均存活更少。这批基因会受信号影响，信号是否有利要看对手、适应环境和观察指标。</p>
+<h2 id="alarmTest">通信能帮助绿球节省能量吗？</h2>
+<p>三组绿球各有一个观察者和五个接收者。红球随机沿其中一行前进。观察者能看见靠近的红球，接收者根据附近的信号、偏置和短期记忆改变速度。分工、视野接线和起始朝向由程序设定，DEAP 演化五个连接权重。训练使用 6 个场景，每代 28 组权重，迭代 18 代。得分为 4 秒后所有存活绿球的能量总和，死亡计零。场景关闭静止恢复。</p>
+<p id="trainingScore"></p>
+<select id="alarmSeed" aria-label="预警实验验证种子"><option value="">全部 24 个验证种子的均值</option></select>
+<div style="overflow:auto"><table><thead><tr><th>条件</th><th>绿球存活 / 18</th><th>接收者存活 / 15</th><th>绿球总能量 / 1,800</th><th>被捕食数</th></tr></thead><tbody id="alarm"></tbody></table></div>
+<p id="advantage"></p><p>临时静音沿用通信组权重。无通信组在相同计算预算下独立训练。通信组总能量更高，无通信训练组平均多存活 0.25 个绿球。该结果仅适用于这项分工任务。在实验室的「原理演示 → 群体预警」中可以逐帧对比相同种子的三个世界。</p>
+<div class="links"><a href="alarm.csv">预警验证数据</a><a href="alarm-training.csv">预警训练日志</a><a href="alignment.html">对比视频曲线</a><a href="natural.csv">逐秒记录</a><a href="contest.csv">配对实验</a><a href="signals.csv">通信实验</a><a href="endurance.csv">容量对照</a><a href="soak-series.csv">连续运行</a><a href="bench.json">性能数据</a></div>
+<script>
+const worlds=__DATA__;
+const $=s=>document.querySelector(s),el=id=>document.getElementById(id);
+const clock=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+const end=r=>r[1]===0?'绿球灭绝':r[2]===0?'红球灭绝':'到达时限';
+const x=t=>54+960*t/960,y=q=>278-q/1800*254;
+for(const [k,v] of Object.entries(worlds)){
+ const b=document.createElement('button');b.innerText=k;b.dataset.seed=k;
+ const tr=document.createElement('tr');tr.dataset.seed=k;
+ const r=v.at(-1)
+ tr.innerHTML='<td>'+[k,clock(r[0]),...r.slice(1),end(r)].join('</td><td>')+'</td>'
+ b.onclick=tr.onclick=()=>draw(k)
+ $('#seeds').append(b);$('tbody').append(tr)
+}
+const finishes=Object.values(worlds).map(rows=>end(rows.at(-1)))
+el('summary').innerText=['红球灭绝','绿球灭绝','到达时限'].map(reason=>finishes.filter(x=>x===reason).length+' 组'+(reason==='到达时限'?'在第 16 分钟仍共存':reason)).join('　·　')
+function draw(k){
+ const data=worlds[k],r=data.at(-1),chart=el('plot')
+ document.querySelectorAll('[data-seed]').forEach(e=>e.classList.toggle('active',e.dataset.seed===k))
+ let svg=''
+ for(let q=0;q<=1800;q+=450)svg+='<path d="M54 '+y(q)+'H1014" stroke="#293b44"/><text x="44" y="'+(y(q)+5)+'" font-size="14" fill="#91a5ad" text-anchor="end">'+q+'</text>'
+ for(let i=0;i<=960;i+=120)svg+='<text x="'+x(i)+'" y="307" text-anchor="middle" fill="#a1b7c2" font-size="14">'+clock(i)+'</text>'
+ for(let j=1;j<=2;j++)svg+='<polyline points="'+data.map(r=>x(r[0])+','+y(r[j])).join(' ')+'" fill="none" stroke="'+(j===1?'#73ee94':'#ff7579')+'" stroke-width="2.5" stroke-linejoin="round"/>'
+ chart.innerHTML=svg+'<path id="cursor" stroke="#9cb5ba" stroke-dasharray="4 4"/><circle r="5" id="p1" fill="#73ee94"/><circle r="5" id="p2" fill="#ff7579"/>'
+ function read(i){
+  const row=data[i]
+  el('cursor').setAttribute('d','M'+x(i)+' 15V278')
+  for(let j=1;j<=2;j++){el('p'+j).setAttribute('cx',x(i));el('p'+j).setAttribute('cy',y(row[j]))}
+  el('time').innerText=clock(i);el('green').innerText=row[1];el('red').innerText=row[2];el('gen').innerText=row[3]
+  el('status').innerText='种子 '+k+'　·　'+clock(r[0])+' '+end(r)+'　·　所选时刻捕食 '+row[4]+' 次，平均 '+row[5]+' 条连接'
+ }
+ chart.onpointermove=e=>{const box=chart.getBoundingClientRect();read(Math.max(0,Math.min(r[0],Math.round((e.clientX-box.left)*1040/box.width-54))))}
+ chart.onpointerleave=()=>read(r[0]);read(r[0])
+}
+draw('10')
+const endurance=__ENDURANCE__
+for(const v of endurance){
+ const state=!v.final[0]?'绿球灭绝':!v.final[1]?'红球灭绝':'到达时限'
+ const tint=!v.final[0]?'#ff8888':!v.final[1]?'#73ee94':'#95c1ff'
+ const bar='<div style="display:flex;align-items:center;gap:10px"><div style="background:#203038;flex:1;border-radius:3px"><div style="background:'+tint+';height:7px;border-radius:3px;width:'+v.seconds/36+'%"></div></div>'+clock(v.seconds)+'</div>'
+ const tr=document.createElement('tr')
+ tr.style.cursor='default'
+ tr.innerHTML='<td>'+[v.cfg.seed,v.cfg.cap_red,bar,...v.final,v.generation,state].join('</td><td>')+'</td>'
+ el('endurance').append(tr)
+}
+el('coexist').innerText= '一共 '+endurance.filter(v=>v.seconds>=3600&&Math.min(...v.final)>0).length+' 组在第 60 分钟仍共存。表格显示整秒取样的结果，达到时限的样本可能在之后灭绝。'
+const contest=__CONTEST__,signals=__SIGNALS__
+const avg=values=>(values.reduce((a,b)=>a+Number(b),0)/values.length).toFixed(1)
+const seeds=[...new Set(signals.map(r=>r.seed))]
+for(const s of seeds)el('signalSeed').add(new Option('种子 '+s,s))
+function channels(){
+ el('channels').innerHTML=''
+ for(const [sender,label] of [['off','关闭'],['green','仅生产者'],['red','仅消费者'],['all','两类个体']]){
+  const rows=signals.filter(r=>r.sender===sender&&(!el('signalSeed').value||r.seed===el('signalSeed').value))
+  const cells=[label,...['green','red','kills','meanSpeedRed'].map(key=>avg(rows.map(r=>r[key])))]
+  el('channels').insertAdjacentHTML('beforeend','<tr><td>'+cells.join('</td><td>')+'</td></tr>')
+ }
+}
+el('signalSeed').onchange=channels
+channels()
+const alarm=__ALARM__,training=__TRAINING__
+const ids=[...new Set(alarm.map(r=>r.seed))]
+for(const s of ids)el('alarmSeed').add(new Option('种子 '+s,s))
+function renderAlarm(){
+ const current=el('alarmSeed').value
+ el('alarm').innerHTML=''
+ const vals={}
+ for(const [cond,title] of [['muted','临时静音'],['constant','无通信训练'],['signal','通信训练']]){
+  const rows=alarm.filter(r=>r.condition===cond&&(!current||r.seed===current))
+  const scores=['green','receivers','teamEnergy','kills'].map(k=>rows.reduce((a,r)=>a+Number(r[k]),0)/rows.length)
+  vals[cond]=scores[2]
+  el('alarm').insertAdjacentHTML('beforeend','<tr><td>'+[title,...scores.map(x=>x.toFixed(2))].join('</td><td>')+'</td></tr>')
+ }
+ el('advantage').textContent='在所选场景中，通信训练组比无通信训练组多保留了 '+(vals.signal-vals.constant).toFixed(2)+' 点能量。'
+}
+el('trainingScore').textContent=['1','0'].map(k=>{
+ const rows=training.filter(r=>r.communication===k)
+ return (k==='1'?'有通信':'无通信')+'的训练集最高平均分从 '+Number(rows[0].bestEnergy).toFixed(1)+' 提升到 '+Number(rows.at(-1).bestEnergy).toFixed(1)
+}).join('。')+'。下表所有场景均未参与训练。'
+el('alarmSeed').onchange=renderAlarm
+renderAlarm()
+for(const [mode,kind,key,label] of [['classic','red','kills','经典 · 红球捕食'],['classic','green','survivors','经典 · 绿球存活'],['eco','green','survivors','扩展 · 绿球存活'],['eco','red','kills','扩展 · 红球捕食'],['eco','red','survivors','扩展 · 红球存活']]){
+ const sample=cohort=>seeds.map(seed=>Number(contest.find(r=>r.mode===mode&&r.subject===kind&&r.cohort===cohort&&r.seed===seed)[key]))
+ const a=sample('random'),b=sample('bank'),delta=b.map((v,i)=>v-a[i])
+ const tr=document.createElement('tr')
+ tr.innerHTML='<td>'+[label,avg(a),avg(b),delta.filter(x=>x>0).length+'/6'].join('</td><td>')+'</td>'
+ tr.onclick=()=>{
+  for(const r of el('contests').children)r.classList.toggle('active',r===tr)
+  el('deltas').innerText='基因库组减去随机网络组的差值　'+seeds.map((seed,j)=>'种子 '+seed+' ('+(delta[j]>0?'+':'')+delta[j]+')').join('　')
+ }
+ el('contests').append(tr)
+}
+el('contests').firstChild.click()
+if(location.protocol==='http:'&&(location.hostname==='127.0.0.1'||location.hostname==='localhost')){
+ const a=document.createElement('a')
+ a.href='/lessons.html#alarm'
+ a.textContent='打开群体预警演示 ↗'
+ el('alarmTest').after(a)
+}
+</script></html>

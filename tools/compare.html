@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genesis · 参考片曲线对照</title>
+<style>
+#options{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}#observations{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:var(--dim);font-size:13px}#observations button{padding:4px 9px}button{background:#141e23;color:#bfced4;cursor:pointer;font:inherit;border:1px solid #34434b;border-radius:6px;padding:5px 17px}button.active,button:hover{background:#173327;color:#99ffb5;border-color:#76de91}
+*{box-sizing:border-box}body{--green:#83ee9f;--red:#ff888c;--dim:#9cafb8;background:#0b1216;color:#e7eff3;margin:auto;max-width:1130px;padding:30px 36px 64px;font:15px/1.7 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header,nav,.row,.reading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+header{letter-spacing:2px;color:#a5b4bc;font-size:14px;padding-bottom:16px;border-bottom:1px solid #27353c}
+h1{font-size:clamp(22px,3vw,35px);margin:24px 0 8px;line-height:1.4}h2{font-size:18px;margin:24px 0 8px}
+p,li{font-size:14px;color:var(--dim);margin:5px 0 14px}h2+p{margin-bottom:12px}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+section{background:#0e181d;border-radius:13px;border:1px solid #27363d;padding:19px 20px;margin:20px 0}
+.row{margin:6px 0;color:#cddae1}.row span{font-size:13px}.key{display:inline-block;width:30px;vertical-align:middle;border-top:2px solid #c4d4dd;margin-right:4px}.dots{border-top:2px dashed #c4d4dd}
+.green,header b{color:var(--green)}.red{color:var(--red)}
+.reading{font-size:14px;margin-top:16px}.reading b{font-size:17px}
+strong{color:#dbe7ed}#at{font:22px Consolas,monospace;color:#e7eff3}
+svg{display:block;width:100%;overflow:visible;touch-action:pan-y;cursor:crosshair}
+input{width:100%;margin:0;accent-color:var(--green)}table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}
+td,th{border-bottom:1px solid #24343a;padding:9px 6px}
+th,td:first-child{color:var(--dim);font-weight:400}th:first-child,td:first-child{text-align:left}
+nav{justify-content:flex-start;margin-top:25px;font-size:14px;gap:20px}small{color:#91a6b1}
+@media(max-width:680px){body{padding:16px 12px}section{padding:10px 9px}p,td,th,.reading{font-size:12px}.reading b{font-size:14px}svg{height:135px}.row span{font-size:12px}header{font-size:12px;letter-spacing:0}}
+#movies[hidden]{display:none}.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#movies{margin:14px 0 18px}figure{margin:0;min-width:0}
+figcaption{color:#bac7cf;font:14px/2 "Segoe UI","Microsoft YaHei",sans-serif}
+video{display:block;width:100%;aspect-ratio:1108/720;object-fit:contain;background:#111;border-radius:6px;min-width:0}
+#movies .row{margin-top:10px;gap:9px;justify-content:flex-start}#movieTime{min-width:75px;color:white;font:18px Consolas,monospace}
+#movieSeek{width:auto;min-width:32px;flex:1}
+#movieBar button,#movieRate{font-size:13px;padding:6px 12px;background:#14232a;color:#d6e7ec;border-radius:5px;border:1px solid #314650}
+#movieBar #moviePlay{color:#9cf9b9;border-color:#589e72}
+#movieMessage{font-size:12px;margin:4px 0 0}#movieMessage small{font:inherit}
+@media(max-width:680px){.duo{grid-template-columns:1fr;gap:2px}figcaption{font-size:12px}#options button{padding:5px 8px;font-size:13px}#movieBar button,#movieRate{padding:5px 8px}#movieTime{font-size:14px;min-width:54px}}
+</style>
+<header><div><b>GENESIS</b>　数字生命实验室　 /　V1.0</div><a href="experiments.html">12 个世界的对照实验 ↗</a></header>
+<h1>仿真能重现原片的种群变化吗？</h1>
+<div id="options"><button data-key="trace">轨迹校准</button><button data-key="outcome">胜负与时间</button><button data-key="cycles">种群消长</button><span id="openSample" style="display:flex;align-items:center;margin-left:auto;font-size:14px"></span></div>
+<div id="observations"><span>原片采样</span><button data-points="ref">62 个筛选点</button><button data-points="holdout">60 个留出点</button></div>
+<p id="description"></p>
+<div id="movies" hidden>
+  <div class="duo">
+    <figure><figcaption>参考片　·　公开转载画面</figcaption><video id="refClip" muted playsinline preload="metadata"></video></figure>
+    <figure><figcaption>Genesis　·　15 倍仿真录像</figcaption><video id="simClip" muted playsinline preload="metadata"></video></figure>
+  </div>
+  <div class="row" id="movieBar">
+    <button id="moviePlay">播放</button><button id="movieZero">重播</button>
+    <input type="range" min="0" max="899.5" step=".5" id="movieSeek" value="0" aria-label="同步定位仿真时间">
+    <span id="movieTime">00:00</span>
+    <select id="movieRate" aria-label="录像播放速度"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+  </div>
+  <p id="movieMessage">两边按仿真时钟同步，参考片时刻通过画面计数器插值，末尾停在淡出前。点击下方曲线跳转。图表数字对应最近的采样点。</p>
+</div>
+<section>
+<div class="row"><span><i class="key"></i>本地仿真　 <i class="key dots"></i>参考片估计</span><span id="at"></span></div>
+<div class="reading green"><b>生产者</b><span id="info1"></span></div>
+<svg id="g1" viewBox="0 0 980 170" preserveAspectRatio="none" aria-label="生产者曲线"></svg>
+<div class="reading red"><b>消费者</b><span id="info2"></span></div>
+<svg id="g2" viewBox="0 0 980 170" preserveAspectRatio="none" aria-label="消费者曲线"></svg>
+<input type="range" min="0" max="61" id="control" aria-label="选择参考片观测时刻">
+<div class="row"><small>拖动滑块或移到曲线上，查看最近的采样点。</small><small id="stats"></small></div>
+</section>
+<h2>相同时间点的差距</h2>
+<p>每类数量除以该类容量。误差用百分点表示，越小越接近。相关系数衡量起伏是否同步，接近 1 表示同向变化更明显。</p>
+<table><thead><tr><th>指标</th><th>生产者</th><th>消费者</th></tr></thead><tbody id="results"></tbody></table>
+<h2>如何解读这次实验</h2>
+<p id="end"></p>
+<p id="config"></p>
+<p>原片没有标出数量轴刻度。图上的虚线来自 1108 × 720 转载画面，开场通过颜色连通区域估数，图表稳定后读取折线右端相对高度。聚集遮挡、图表自动缩放、视频压缩和采样间隔都会带来误差。图上的 0% 可能仍有极少数个体存活。时刻由片中物理步数除以 60 后取最近整秒。两条曲线没有做时间拉伸。</p>
+<p id="limitations"></p>
+<p>另取相邻两次采样正中间的 60 帧验证。种群高度从这些画面独立读取，时间取相邻计数器的平均数。这些帧与筛选点来自同一段视频，能检查点与点之间的贴合程度，不能推断模型对新实验的预测能力。</p>
+<nav><a href="trace.csv">轨迹校准 CSV</a><a href="conditioned.json">校准配置</a><a href="sampling.csv">分支评分</a><a href="interleaved.csv">留出帧</a><a href="video.csv">胜负与时间 CSV</a><a href="cycles.csv">种群消长 CSV</a><a href="reference-curve.csv">原片观测点</a><a href="fit.csv">候选参数评分</a><a href="calibration-grid.json">复跑参数</a><a href="https://www.youtube.com/watch?v=qwrp3lB-jkQ" target="_blank" rel="noopener">参考视频 ↗</a></nav>
+<script>
+const profiles=__DATA__,el=id=>document.getElementById(id);
+let current='trace', points='ref'
+const syncPoints=__SYNC__
+const refClip=el('refClip'),simClip=el('simClip')
+let available=[],clipKey='',alignChart=()=>{},playVersion=0
+function mapping(s){
+ let j=syncPoints.findIndex(x=>x[0]>=s)
+ if(j<0)j=syncPoints.length-1
+ if(j===0)j=1
+ const [a,va]=syncPoints[j-1],[b,vb]=syncPoints[j],slope=(vb-va)/(b-a)
+ return [Math.max(620.405,Math.min(682.25,va+(s-a)*slope)),slope*15]
+}
+function position(seconds,force=false){
+ if(el('movies').hidden)return
+ const [time,ratio]=mapping(seconds)
+ el('movieSeek').value=seconds
+ el('movieTime').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(Math.floor(seconds%60)).padStart(2,'0')
+ alignChart(seconds)
+ if(!refClip.readyState)return
+ if(force||Math.abs(refClip.currentTime-time)>.105&&!refClip.seeking)refClip.currentTime=time
+ const speed=ratio*Number(el('movieRate').value)
+ if(Math.abs(speed-refClip.playbackRate)>.003)refClip.playbackRate=speed
+ if(time>=682.25)refClip.pause()
+}
+function pauseVideos(){
+ playVersion++;simClip.pause();refClip.pause()
+ el('moviePlay').textContent='播放'
+}
+function jump(s){
+ if(el('movies').hidden)return
+ pauseVideos();simClip.currentTime=Math.max(0,Math.min(s,899.5))/15;position(s,true)
+}
+async function playVideos(){
+ if(simClip.ended||simClip.currentTime>=59.98)jump(0)
+ const ticket=++playVersion
+ try{
+  simClip.playbackRate=Number(el('movieRate').value)
+  position(simClip.currentTime*15,true)
+  await Promise.all([simClip.play(),mapping(simClip.currentTime*15)[0]<682.25?refClip.play():Promise.resolve()])
+  if(ticket!==playVersion)return
+  el('moviePlay').textContent='暂停'
+  function advance(){
+   if(ticket!==playVersion)return
+   position(simClip.currentTime*15)
+   if(simClip.paused){pauseVideos();return}
+   requestAnimationFrame(advance)
+  }
+  advance()
+ }catch(e){
+  if(ticket===playVersion){pauseVideos();el('movieMessage').innerText='本机视频暂未加载成功，可在浏览器重新打开此页。'}
+ }
+}
+function setMovie(){
+ if(!available.includes('reference')||!available.includes(current)){pauseVideos();el('movies').hidden=true;return}
+ el('movies').hidden=false
+ if(clipKey!==current){
+   pauseVideos()
+   const seconds=clipKey?simClip.currentTime*15:0
+   clipKey=current
+   if(!refClip.src)refClip.src='/api/clips/reference'
+   simClip.src='/api/clips/'+current
+   simClip.onloadedmetadata=()=>jump(seconds)
+   refClip.onloadedmetadata=()=>position(simClip.currentTime*15,true)
+ }
+ position(simClip.currentTime*15,true)
+}
+el('moviePlay').onclick=()=>simClip.paused?playVideos():pauseVideos()
+el('movieZero').onclick=()=>{jump(0);playVideos()}
+el('movieSeek').oninput=e=>jump(+e.target.value)
+el('movieRate').onchange=e=>{simClip.playbackRate=+e.target.value;position(simClip.currentTime*15,true)}
+simClip.onended=()=>{pauseVideos();position(900,true)}
+simClip.onclick=refClip.onclick=el('moviePlay').onclick
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseVideos()})
+function renderSample(selected){
+current=selected
+if(location.protocol==='http:'&&['localhost','127.0.0.1'].includes(location.hostname))el('openSample').innerHTML='<a href="/#video-'+selected+'">在实验室试跑此样本 ↗</a>'
+document.querySelectorAll('[data-points]').forEach(b=>b.classList.toggle('active',b.dataset.points===points))
+document.querySelectorAll('button[data-key]').forEach(b=>b.classList.toggle('active',b.dataset.key===selected))
+const raw=profiles[selected],d=points==='ref'?raw:{...raw,...raw.holdout},cfg=d.cfg;
+const clock=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')
+const capacities=[0,cfg.cap_green,cfg.cap_red], colors=['','#83ee9f','#ff888c']
+el('description').textContent=(selected==='trace'?'离线校准样本，基础种子 '+cfg.seed+'，预选了 '+cfg.substreams.length+' 个分裂随机子流。':'单种子样本 '+cfg.seed+'。')+'从 '+cfg.green+' 个绿球、'+cfg.red+' 个红球开始，神经网络起初没有连接。下方实线是关闭自动回补后从头运行 15 分钟的结果。两张图用相同的时间轴，对照视频中 '+d.ref.length+' 个观测点。'
+el('end').textContent=(d.extinction===null?'本次仿真到 15:00 时两类个体仍存活。':'本次仿真在 '+clock(d.extinction)+' 首次记录到'+(d.obs[d.extinction][1]===0?'消费者':'生产者')+'归零。')+'参考片约 14:24 起看不到成形的红球，之后仍能看到绿球。画面估计受分辨率和压缩影响。'
+if(d.eventTick){
+ const t=d.eventTick/60
+ el('end').textContent='最后一个红球在第 '+d.eventTick.toLocaleString('zh-CN')+' 个物理步消失，即 '+Math.floor(t/60)+' 分 '+(t%60).toFixed(2)+' 秒。逐秒表在 '+clock(d.extinction)+' 首次记录到零。参考片画面约 14:24 起看不到成形的红球，绿球仍然存活。这个估计不能精确定位原片最后一次死亡。'
+}
+el('config').textContent='绿球容量 '+cfg.cap_green+'，红球容量 '+cfg.cap_red+'。密度 '+cfg.density+'×，分裂进度 '+cfg.fertility+'×，进食增益 '+cfg.feeding+'×，变异 '+cfg.mutation+'×，代谢 '+cfg.metabolism+'×，消化冷却 '+cfg.digestion+' 秒。全部参数在第一步前确定。'
+el('limitations').textContent=selected==='trace'?'轨迹校准经过 '+d.trials.toLocaleString('zh-CN')+' 个候选分支的离线筛选。分支共享部分历史，无法当作独立实验。筛选时根据参考片的种群曲线和结局，选择与之接近的分裂随机序列。所有随机子流在开局前固定，仅在累计出生数达到约定的分组边界时切换。没有修改个体坐标、种群数量或环境参数。随后从零重跑，核对了全部 901 个整秒记录。该样本包含选择偏差。另两个单种子样本沿用常规随机过程。':'这个单种子样本从 '+d.trials+' 组参数和随机种子组合中选出。筛选时看过参考片的变化和结局，存在选择偏差。候选实验运行至第一次灭绝或 900 秒，筛选评分把提前退出时的末值延长到最后一个观测点。「胜负与时间」综合比较终局和种群变化，「种群消长」着重比较曲线起伏。本页的实线来自再次执行的完整 900 秒仿真。引擎不会读取参考曲线。'
+el('results').innerHTML=[['前 3 分钟平均绝对误差',...d.early],['全程观测点平均绝对误差',...d.mae],['线性相关系数',...d.corr]].map(a=>'<tr><td>'+a.join('</td><td>')+'</td></tr>').join('')
+const X=t=>55+t,Y=v=>134-120*v
+for(let k=1;k<=2;k++){
+ const plot=el('g'+k)
+ let s=''
+ for(const y of [0,.5,1])s+='<path d="M55 '+Y(y)+'H955" stroke="#28363c"/><text x="47" y="'+(Y(y)+4)+'" font-size="14" text-anchor="end" fill="#9aabb3">'+(y*100)+'%</text>'
+ for(let t=0;t<=900;t+=150)s+='<text x="'+X(t)+'" y="159" fill="#9aabb3" font-size="14" text-anchor="middle">'+clock(t)+'</text>'
+ const line=d.obs.map((r,t)=>X(t)+','+Y(r[k-1]/capacities[k])).join(' ')
+ s+='<polyline points="'+line+'" stroke="'+colors[k]+'" stroke-linejoin="round" stroke-width="2.3" fill="none"/>'
+ s+='<polyline points="'+d.ref.map(r=>X(r[0])+','+Y(r[k])).join(' ')+'" stroke="#c6d4dc" stroke-width="1.6" stroke-dasharray="6 5" fill="none"/>'
+ plot.innerHTML=s+'<g><path stroke="#789098"/><circle fill="'+colors[k]+'" r="5"/><circle stroke="#dee7eb" fill="#0b1418" stroke-width="2.5" r="4"/></g>'
+ const where=e=>{const b=plot.getBoundingClientRect();return Math.max(0,Math.min(899.5,(e.clientX-b.left)*980/b.width-55))}
+ plot.onpointermove=e=>{if(simClip.paused)alignChart(where(e))}
+ plot.onclick=e=>{alignChart(where(e));jump(where(e))}
+ plot.onpointerleave=()=>{if(!el('movies').hidden)alignChart(simClip.currentTime*15)}
+}
+function show(i){
+ const r=d.ref[i],t=r[0],d1=d.obs[t]
+ el('control').value=i;el('at').textContent=clock(t)
+ el('stats').textContent='最高第 '+d1[2]+' 代  ·  累计捕食 '+d1[3]+' 次'
+ for(let k=1;k<=2;k++){
+  const n=d1[k-1],v=n/capacities[k]
+  const g=el('g'+k).querySelector('g')
+  g.setAttribute('transform','translate('+X(t)+' 0)')
+  g.children[0].setAttribute('d','M0 9V135')
+  g.children[1].setAttribute('cy',Y(v));g.children[2].setAttribute('cy',Y(r[k]))
+  el('info'+k).textContent=n+' 个 · '+(100*v).toFixed(1)+'%　参考约 '+(100*r[k]).toFixed(0)+'%'
+ }
+}
+el('control').max=d.ref.length-1
+alignChart=s=>show(d.ref.reduce((a,r,j)=>Math.abs(s-r[0])<Math.abs(s-d.ref[a][0])?j:a,0))
+el('control').oninput=e=>{const i=Number(e.target.value);show(i);jump(d.ref[i][0])}
+show(20);setMovie()
+}
+document.querySelectorAll('button[data-key]').forEach(b=>b.onclick=()=>renderSample(b.dataset.key))
+document.querySelectorAll('[data-points]').forEach(b=>b.onclick=()=>{points=b.dataset.points;renderSample(current)})
+renderSample(current)
+if(location.protocol==='http:'&&(location.hostname==='127.0.0.1'||location.hostname==='localhost')){
+ document.querySelector('header div').innerHTML='<a href="/">← 进入实验室</a>　 /　 <a href="/lessons.html">原理演示</a>'
+ fetch('/api/clips').then(r=>r.json()).then(items=>{available=items;setMovie()}).catch(()=>{})
+}
+</script></html>

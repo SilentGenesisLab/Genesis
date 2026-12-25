@@ -1,0 +1,17 @@
+reference/
+artifacts/
+*.py[cod]
+__pycache__/
+.pytest_cache/
+*.np[yz]
+!genesis/colony.npz
+!genesis/crisis.npz
+*.nb[ci]
+.venv/
+*.sqlite*
+.env
+*.part
+*.log
+*.tmp
+*.zip
+

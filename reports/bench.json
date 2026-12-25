@@ -1,0 +1,80 @@
+[
+  {
+    "requested": 1100,
+    "final": 1382,
+    "backend": "CPU",
+    "device": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "steps": 1200,
+    "wallS": 1.2993988000089303,
+    "hz": 923.5040081549658,
+    "relative": 15.39173346924943,
+    "agentsPerS": 1227496.9008660298,
+    "p95ms": 3.753504998167045,
+    "packMs": 3.966049999871757
+  },
+  {
+    "requested": 1100,
+    "final": 1378,
+    "backend": "CUDA",
+    "device": "NVIDIA GeForce RTX 4090",
+    "steps": 1200,
+    "wallS": 0.6584453999967081,
+    "hz": 1822.474574210708,
+    "relative": 30.374576236845133,
+    "agentsPerS": 2407326.4085494783,
+    "p95ms": 1.5169599937507878,
+    "packMs": 0.0367300002835691
+  },
+  {
+    "requested": 10000,
+    "final": 11850,
+    "backend": "CPU",
+    "device": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "steps": 600,
+    "wallS": 1.3156460999889532,
+    "hz": 456.0496930025771,
+    "relative": 7.600828216709619,
+    "agentsPerS": 5286412.50869698,
+    "p95ms": 6.807135001145069,
+    "packMs": 0.21554999984800816
+  },
+  {
+    "requested": 10000,
+    "final": 11872,
+    "backend": "CUDA",
+    "device": "NVIDIA GeForce RTX 4090",
+    "steps": 600,
+    "wallS": 0.8442152000061469,
+    "hz": 710.7192573595349,
+    "relative": 11.84532095599225,
+    "agentsPerS": 8245363.2675049165,
+    "p95ms": 3.6120549943007054,
+    "packMs": 0.15334000054281205
+  },
+  {
+    "requested": 100000,
+    "final": 119117,
+    "backend": "CPU",
+    "device": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "steps": 240,
+    "wallS": 5.653194200000144,
+    "hz": 42.45387501458802,
+    "relative": 0.707564583576467,
+    "agentsPerS": 4742065.468049783,
+    "p95ms": 66.50356500176711,
+    "packMs": 5.279159999918193
+  },
+  {
+    "requested": 100000,
+    "final": 119157,
+    "backend": "CUDA",
+    "device": "NVIDIA GeForce RTX 4090",
+    "steps": 240,
+    "wallS": 3.782424999997602,
+    "hz": 63.45135726422921,
+    "relative": 1.057522621070487,
+    "agentsPerS": 7087237.684823095,
+    "p95ms": 32.22319999695173,
+    "packMs": 5.232560000149533
+  }
+]

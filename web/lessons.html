@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="lessons.css">
+<title>GENESIS · 原理演示</title>
+</head>
+<body>
+<header><a href="/" id="brand"><img src="mark.svg" alt="">GENESIS</a><span>原理演示</span><a href="/">回到实验室 ↗</a></header>
+<main>
+<nav aria-label="选择实验"></nav>
+<div class="intro"><h1></h1><p id="intro"></p></div>
+<div class="layout">
+<div>
+  <div id="stage">
+    <canvas id="surface" aria-label="微型实验画面"></canvas>
+    <div class="overlay"><span id="state"></span><button id="style">显示眼睛</button></div>
+    <div id="reading"></div><div id="busy" role="status">正在计算实验…</div>
+  </div>
+  <div id="playbar">
+    <button id="play" aria-label="暂停或播放">暂停</button>
+    <button id="reset" title="回到开头" aria-label="从头播放">↺</button>
+    <input id="progress" type="range" aria-label="实验进度" min="0" max="100" step="1" value="0">
+    <span id="clock"></span>
+    <select id="rate" aria-label="播放速率"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+  </div>
+  <div class="foot"><span>空格播放或暂停，← / → 逐帧观察</span><span>60 Hz 仿真　·　15 帧/秒</span></div>
+</div>
+<aside>
+  <div class="control-head"><h2 id="setting"></h2><select id="sample" hidden aria-label="选择验证种子"></select></div>
+  <div id="options" role="group" aria-label="实验条件"></div>
+  <p id="explain"></p>
+  <div class="readouts"></div>
+  <canvas id="network" aria-label="实验个体的神经连接" hidden></canvas>
+  <h2 id="measure"></h2>
+  <canvas id="plot" aria-label="三个实验的曲线对照"></canvas>
+  <div id="legend"></div>
+</aside>
+</div>
+<footer><p>使用主仿真器的独立小世界。三组选项共享初始位置和场景。曲线展示实验全过程，竖线对应当前画面。此页不会替换主世界。</p><button id="next">下一项 →</button></footer>
+</main>
+<script type="module" src="lessons.js"></script>
+</body></html>

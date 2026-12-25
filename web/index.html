@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GENESIS · 数字生命实验室</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="mark.svg">
+</head>
+<body>
+<header>
+  <div class="identity"><img src="mark.svg" alt=""><strong>GENESIS</strong><i></i><span>数字生命实验室</span></div>
+  <div class="playback">
+    <button id="play" class="play" title="运行 / 暂停（空格）" aria-label="运行或暂停" data-icon="pause"></button>
+    <button id="step" title="暂停并前进一帧（.）" aria-label="单步" data-icon="step"></button>
+    <span class="rule"></span>
+    <label class="picker" title="目标速度，受硬件吞吐限制"><select id="speed" aria-label="仿真速度"></select><i data-icon="down"></i></label>
+    <span class="time"><i data-icon="clock"></i><b id="clock">00:00:00</b></span>
+  </div>
+  <div class="commands">
+    <button data-icon="save" id="files" title="世界存档"><span>存档</span></button>
+    <button class="primary" data-icon="plus" id="create" title="新建世界"><span>新建世界</span></button>
+  </div>
+</header>
+<main>
+  <section id="stage" aria-label="数字生命视野">
+    <canvas id="grid"></canvas><canvas id="world"></canvas><canvas id="overlay"></canvas>
+    <div class="stage-top">
+      <div class="status pane"><em id="pulse"></em><b id="live">连接中</b><i></i><span id="scene">原片实验</span><span id="seed"></span></div>
+      <div class="tools pane">
+        <button id="vision" class="on" title="选中个体的视觉射线（V）" aria-label="射线" data-icon="eye"></button>
+        <button id="paths" class="on" title="选中个体的轨迹（T）" aria-label="运动轨迹" data-icon="path"></button>
+        <button id="palette" title="按演化分支着色" aria-label="分支着色" data-icon="palette"></button>
+        <i></i>
+        <button id="cinema" title="原片视图（F）" data-icon="expand"><span>原片视图</span></button>
+      </div>
+    </div>
+    <div id="view-note" hidden></div><div id="outcome" class="pane" role="status" hidden></div>
+    <div class="film-hud">
+      <div id="film-time"></div><div id="film-picked"></div>
+      <div id="film-charts"><canvas id="filmchart"></canvas></div>
+      <div id="filmControls" class="pane"><button id="back" data-icon="shrink">实验室</button>
+      <button id="timelapse" data-icon="clock" title="目标 15 倍速（L）">延时总览</button>
+      <button id="filmPlay" data-icon="pause" aria-label="暂停"></button></div>
+    </div>
+    <div class="mapbox pane"><canvas id="map" title="点击定位"></canvas></div>
+    <div class="zoom pane"><button data-icon="minus" id="out" aria-label="缩小"></button>
+        <span id="zoom">100%</span><button data-icon="plus" id="in" aria-label="放大"></button><i></i>
+        <button data-icon="fit" title="全景 / 近景（0）" id="fit" aria-label="切换全景"></button>
+    </div>
+    <div id="target" class="pane" hidden><button id="follow" data-icon="focus"></button><button id="deselect" data-icon="close" aria-label="取消选择"></button></div>
+    <div class="timeline"><button id="rewind" data-icon="history" title="回看最近画面"></button>
+      <button id="replayPlay" hidden data-icon="play" title="播放回放"></button><span id="timelineLabel">回放</span>
+      <input type="range" min="0" max="1" value="1" id="seek" aria-label="浏览本次会话画面">
+      <button id="now">实时</button>
+    </div>
+    <div id="loading"><img src="mark.svg" alt=""><b>正在连接仿真引擎</b></div>
+  </section>
+  <aside>
+    <nav><button data-tab="overview" class="active">生态总览</button><button data-tab="details">个体观察</button><button data-tab="settings">环境调节</button></nav>
+    <div class="pages">
+      <section id="overview" class="page">
+        <div class="heading"><h2>存活个体</h2><span id="total"></span></div>
+        <div class="totals">
+          <div><span><i class="green"></i>生产者</span><strong id="green">—</strong></div>
+          <div><span><i class="red"></i>消费者</span><strong id="red">—</strong></div>
+        </div>
+        <div class="ratio"><div></div></div>
+        <div class="stats"><div>最高代数<strong id="gen">—</strong></div><div>累计出生<strong id="births">—</strong></div><div>累计捕食<strong id="kills">—</strong></div></div>
+        <div class="sep"></div>
+        <div class="heading"><h2>种群变化</h2><button id="compareRun" class="text" hidden>本轮对照</button><label class="picker mini"><select id="window" aria-label="时间窗口"><option value="60">近 1 分钟</option><option value="300" selected>近 5 分钟</option><option value="600">近 10 分钟</option></select><i data-icon="down"></i></label></div>
+        <div class="graph"><canvas id="population"></canvas></div>
+        <div class="heading"><h2>平均存活时长</h2><span class="legend">当前个体 · 秒</span></div>
+        <div class="graph small"><canvas id="ages"></canvas></div>
+        <div class="sep"></div>
+        <div class="heading"><h2>演化记录</h2><button id="csv" class="text" data-icon="export">导出 CSV</button></div>
+        <div class="meta"><span>存活分支<b id="species">—</b></span><span>平均连接数<b id="connections">—</b></span>
+          <span>累计死亡<b id="deaths">—</b></span><span>灭绝回补<b id="rescues">—</b></span></div>
+        <div class="choose observatory"><button id="groupsButton" data-icon="focus">群体行为</button><button id="eventsButton" data-icon="history">世界事件</button></div>
+      </section>
+      <section id="details" class="page" hidden>
+        <div id="no-pick"><i data-icon="focus"></i><h2>观察一个生命</h2><p>点击视野中的小球，查看它的视觉射线、神经连接与家族。</p></div>
+        <div class="choose"><button id="pickGreen"><i class="green"></i>跟踪生产者</button><button id="pickRed"><i class="red"></i>跟踪消费者</button></div>
+        <div id="specimen" hidden>
+          <div class="heading"><h2 id="agentName"></h2><span id="branch"></span></div>
+          <div class="substats" id="agentStats"></div>
+          <div id="bars"></div>
+          <div class="sep"></div>
+          <div class="heading"><h2>神经网络</h2><button id="brainLarge" class="text" data-icon="expand">放大</button></div>
+          <canvas id="brain"></canvas>
+          <div class="neural-legend"><span>感知</span><span id="nodeCount"></span><span>动作</span></div>
+          <div id="acts"></div><div id="senses" hidden></div>
+          <p id="brainHint"></p>
+          <div class="heading"><h2>身体基因</h2><button id="exportGene" class="text" data-icon="export">导出 DNA</button></div>
+          <div id="genes" class="meta"></div>
+          <div class="sep"></div>
+          <div class="heading"><h2>家族谱系</h2><span id="lineCount"></span></div>
+          <div id="lineage"></div>
+        </div>
+      </section>
+      <section id="settings" class="page" hidden>
+        <div class="heading"><h2>运行环境</h2><span id="compute"></span></div>
+        <p id="ruleDescription"></p>
+        <div class="switch"><label for="rescue">持续演示</label><input id="rescue" type="checkbox" role="switch"></div>
+        <p>某一种族灭绝时，从历史存活与繁殖记录选取基因回补。关闭后允许自然灭绝。</p>
+        <div id="comm" class="switch"><label for="signals">三通道近距通信</label><input id="signals" type="checkbox" role="switch"></div>
+        <div id="senders" class="heading" hidden><label for="sender">允许发信</label><label class="picker mini"><select id="sender"><option value="all">两类个体</option><option value="green">仅生产者</option><option value="red">仅消费者</option></select><i data-icon="down"></i></label></div>
+        <div class="sep"></div>
+        <div id="sliders"></div>
+        <button id="defaults" class="wide" data-icon="reset">恢复环境参数</button>
+        <div class="sep"></div>
+        <div class="heading"><h2>基因库</h2></div>
+        <div class="choose"><button id="addGreen"><i class="green"></i>投放生产者</button><button id="addRed"><i class="red"></i>投放消费者</button></div>
+        <button id="importGene" class="wide" data-icon="import">导入基因 JSON</button>
+        <input id="geneFile" type="file" accept=".json" hidden>
+        <p>投放会引入本轮表现最好的个体副本。手动投放和自动回补均记入事件。</p>
+        <div class="sep"></div>
+        <button id="stop" class="wide danger" data-icon="power">保存并停止引擎</button>
+      </section>
+    </div>
+    <footer><span id="perf">—</span><span id="tick"></span><button data-icon="help" id="help" title="操作说明" aria-label="帮助"></button></footer>
+  </aside>
+</main>
+<div id="toast" hidden role="status"></div><div id="tooltip" hidden></div>
+<dialog id="newDialog">
+  <form id="newForm">
+    <div class="dialog-head"><h1>新建世界</h1><a class="course" href="/lessons.html" target="_blank" rel="noopener">原理演示 ↗</a><button type="button" data-icon="close" data-close aria-label="关闭"></button></div>
+    <div class="presets">
+      <button type="button" class="selected" data-mode="video"><b>视频开局</b><small>按画面估算</small></button>
+      <button type="button" data-mode="classic"><b>自由实验</b><small>自定数量和密度</small></button>
+      <button type="button" data-mode="eco"><b>扩展生态</b><small>身体进化与通信</small></button>
+    </div>
+    <div class="heading" id="videoProfile"><label for="profile">视频对照样本</label><label class="picker mini"><select id="profile"><option value="trace">轨迹校准</option><option value="outcome">胜负与时间</option><option value="cycles">种群消长</option></select><i data-icon="down"></i></label></div>
+    <p id="presetInfo"></p>
+    <div class="fields">
+      <label>生产者<input id="nGreen" type="number" min="0" max="100000" required value="1000"></label>
+      <label>消费者<input id="nRed" type="number" min="0" max="100000" required value="100"></label>
+      <label>随机种子<input id="nSeed" type="number" required min="0" max="4294967295" value="314"></label>
+      <label>初代大脑<select id="nStart"><option value="empty">空网络</option><option value="random">随机网络</option><option value="adapted">演化基因库</option></select></label>
+      <label>计算设备<select id="nDevice"><option value="auto">自动选择</option><option value="cpu">CPU</option><option value="cuda">CUDA</option></select></label>
+      <label>初始密度<select id="nDensity"><option id="videoDensity" value="video" disabled hidden>视频估算</option><option value="0.5">疏松 · 0.5×</option><option value="1" selected>标准 · 1×</option><option value="2">密集 · 2×</option></select></label>
+    </div>
+    <details id="limits"><summary>设置种群容量</summary>
+      <div class="fields">
+        <label>生产者上限<input id="capGreen" min="0" max="600000" type="number" value="0" required></label>
+        <label>消费者上限<input id="capRed" min="0" max="600000" type="number" value="0" required></label>
+      </div>
+      <p>填 0 由引擎自动计算。改变容量会影响资源竞争和灭绝时间。</p>
+    </details>
+    <div class="switch"><label for="nRescue">物种灭绝后自动回补</label><input id="nRescue" type="checkbox" role="switch"></div>
+    <p>初始总数上限 100,000。切换世界会替换当前进度，需要保留时请先手动存档。</p>
+    <div class="bottom"><button type="button" id="demo" title="种子 314 · 已演化八分钟" data-icon="reset">演化样本</button><button id="crisis" type="button" title="种子 10 · 从 12:30 起，关闭自动回补">种群危机</button><button type="submit" class="primary" data-icon="play">开始实验</button></div>
+  </form>
+</dialog>
+<dialog id="dialog">
+  <div class="dialog-head"><h1 id="dialogTitle"></h1><button data-icon="close" data-close aria-label="关闭"></button></div>
+  <div id="dialogBody"></div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body></html>

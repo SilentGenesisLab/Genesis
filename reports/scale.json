@@ -1,0 +1,610 @@
+{
+  "initial": 100000,
+  "backend": "CUDA",
+  "device": "NVIDIA GeForce RTX 4090",
+  "warmup": 12,
+  "steps": 3600,
+  "relative": 1.2794852907040013,
+  "samples": [
+    {
+      "second": 1,
+      "green": 95753,
+      "red": 12283,
+      "total": 108036,
+      "births": 12829,
+      "deaths": 4793,
+      "seconds": 0.8177107000083197,
+      "packetMs": 6.981200000154786
+    },
+    {
+      "second": 2,
+      "green": 99397,
+      "red": 13715,
+      "total": 113112,
+      "births": 22031,
+      "deaths": 8919,
+      "seconds": 0.7584823000070173,
+      "packetMs": 8.762199999182485
+    },
+    {
+      "second": 3,
+      "green": 101817,
+      "red": 14764,
+      "total": 116581,
+      "births": 30429,
+      "deaths": 13848,
+      "seconds": 0.8015313000069,
+      "packetMs": 13.103100005537271
+    },
+    {
+      "second": 4,
+      "green": 103645,
+      "red": 15512,
+      "total": 119157,
+      "births": 38122,
+      "deaths": 18965,
+      "seconds": 0.9659550999931525,
+      "packetMs": 9.824300010222942
+    },
+    {
+      "second": 5,
+      "green": 104796,
+      "red": 16081,
+      "total": 120877,
+      "births": 45308,
+      "deaths": 24431,
+      "seconds": 0.9566277999983868,
+      "packetMs": 9.30510000034701
+    },
+    {
+      "second": 6,
+      "green": 105379,
+      "red": 16537,
+      "total": 121916,
+      "births": 51932,
+      "deaths": 30016,
+      "seconds": 1.1242165000003297,
+      "packetMs": 11.972499996772967
+    },
+    {
+      "second": 7,
+      "green": 105586,
+      "red": 16893,
+      "total": 122479,
+      "births": 58157,
+      "deaths": 35678,
+      "seconds": 0.98096909999731,
+      "packetMs": 8.394699994823895
+    },
+    {
+      "second": 8,
+      "green": 105388,
+      "red": 17232,
+      "total": 122620,
+      "births": 64016,
+      "deaths": 41396,
+      "seconds": 1.0216426000115462,
+      "packetMs": 7.972099992912263
+    },
+    {
+      "second": 9,
+      "green": 105170,
+      "red": 17605,
+      "total": 122775,
+      "births": 69804,
+      "deaths": 47029,
+      "seconds": 0.9811472000001231,
+      "packetMs": 8.019000000786036
+    },
+    {
+      "second": 10,
+      "green": 104462,
+      "red": 18032,
+      "total": 122494,
+      "births": 75277,
+      "deaths": 52783,
+      "seconds": 0.9423653999983799,
+      "packetMs": 10.13720000628382
+    },
+    {
+      "second": 11,
+      "green": 103195,
+      "red": 18521,
+      "total": 121716,
+      "births": 80502,
+      "deaths": 58786,
+      "seconds": 1.0107343999989098,
+      "packetMs": 9.284800005843863
+    },
+    {
+      "second": 12,
+      "green": 106050,
+      "red": 19094,
+      "total": 125144,
+      "births": 90061,
+      "deaths": 64917,
+      "seconds": 0.9519258000073023,
+      "packetMs": 6.759099996997975
+    },
+    {
+      "second": 13,
+      "green": 108232,
+      "red": 19740,
+      "total": 127972,
+      "births": 99382,
+      "deaths": 71410,
+      "seconds": 1.0291575000010198,
+      "packetMs": 9.423600000445731
+    },
+    {
+      "second": 14,
+      "green": 109577,
+      "red": 20398,
+      "total": 129975,
+      "births": 108075,
+      "deaths": 78100,
+      "seconds": 1.049056699994253,
+      "packetMs": 9.131500002695248
+    },
+    {
+      "second": 15,
+      "green": 110082,
+      "red": 21066,
+      "total": 131148,
+      "births": 116220,
+      "deaths": 85072,
+      "seconds": 1.2446163999993587,
+      "packetMs": 11.98110000404995
+    },
+    {
+      "second": 16,
+      "green": 109673,
+      "red": 21816,
+      "total": 131489,
+      "births": 123929,
+      "deaths": 92440,
+      "seconds": 1.0444926000054693,
+      "packetMs": 11.083199991844594
+    },
+    {
+      "second": 17,
+      "green": 108762,
+      "red": 22549,
+      "total": 131311,
+      "births": 131175,
+      "deaths": 99864,
+      "seconds": 1.1514526999962982,
+      "packetMs": 27.20209999824874
+    },
+    {
+      "second": 18,
+      "green": 107155,
+      "red": 23347,
+      "total": 130502,
+      "births": 137946,
+      "deaths": 107444,
+      "seconds": 1.2616605000075651,
+      "packetMs": 12.311600003158674
+    },
+    {
+      "second": 19,
+      "green": 104944,
+      "red": 24155,
+      "total": 129099,
+      "births": 144365,
+      "deaths": 115266,
+      "seconds": 1.172687500002212,
+      "packetMs": 10.093699995195493
+    },
+    {
+      "second": 20,
+      "green": 102511,
+      "red": 24904,
+      "total": 127415,
+      "births": 150438,
+      "deaths": 123023,
+      "seconds": 1.1212245999922743,
+      "packetMs": 9.313500006101094
+    },
+    {
+      "second": 21,
+      "green": 99496,
+      "red": 25708,
+      "total": 125204,
+      "births": 156126,
+      "deaths": 130922,
+      "seconds": 1.194874599998002,
+      "packetMs": 9.327699997811578
+    },
+    {
+      "second": 22,
+      "green": 95737,
+      "red": 26475,
+      "total": 122212,
+      "births": 161053,
+      "deaths": 138841,
+      "seconds": 0.9108235000021523,
+      "packetMs": 9.911000001011416
+    },
+    {
+      "second": 23,
+      "green": 95696,
+      "red": 27312,
+      "total": 123008,
+      "births": 170177,
+      "deaths": 147169,
+      "seconds": 1.1257727000047453,
+      "packetMs": 9.04370000353083
+    },
+    {
+      "second": 24,
+      "green": 95044,
+      "red": 28201,
+      "total": 123245,
+      "births": 178894,
+      "deaths": 155649,
+      "seconds": 1.06870329999947,
+      "packetMs": 8.60219998867251
+    },
+    {
+      "second": 25,
+      "green": 93303,
+      "red": 29073,
+      "total": 122376,
+      "births": 186845,
+      "deaths": 164469,
+      "seconds": 1.1610856999905081,
+      "packetMs": 8.860400004778057
+    },
+    {
+      "second": 26,
+      "green": 91142,
+      "red": 29860,
+      "total": 121002,
+      "births": 193952,
+      "deaths": 172950,
+      "seconds": 1.0260101999883773,
+      "packetMs": 8.644899993669242
+    },
+    {
+      "second": 27,
+      "green": 88167,
+      "red": 30772,
+      "total": 118939,
+      "births": 200578,
+      "deaths": 181639,
+      "seconds": 1.1404222999990452,
+      "packetMs": 9.545600012643263
+    },
+    {
+      "second": 28,
+      "green": 84400,
+      "red": 31606,
+      "total": 116006,
+      "births": 206542,
+      "deaths": 190536,
+      "seconds": 1.0139173999923514,
+      "packetMs": 9.2134000005899
+    },
+    {
+      "second": 29,
+      "green": 80540,
+      "red": 32445,
+      "total": 112985,
+      "births": 211993,
+      "deaths": 199008,
+      "seconds": 0.8696856999886222,
+      "packetMs": 8.00659999367781
+    },
+    {
+      "second": 30,
+      "green": 76155,
+      "red": 33306,
+      "total": 109461,
+      "births": 217002,
+      "deaths": 207541,
+      "seconds": 0.9902890999946976,
+      "packetMs": 10.84239999181591
+    },
+    {
+      "second": 31,
+      "green": 71239,
+      "red": 34133,
+      "total": 105372,
+      "births": 221643,
+      "deaths": 216271,
+      "seconds": 0.8869356000068365,
+      "packetMs": 5.640699993818998
+    },
+    {
+      "second": 32,
+      "green": 66375,
+      "red": 34859,
+      "total": 101234,
+      "births": 225810,
+      "deaths": 224576,
+      "seconds": 0.8278394999942975,
+      "packetMs": 8.99629999184981
+    },
+    {
+      "second": 33,
+      "green": 61247,
+      "red": 35596,
+      "total": 96843,
+      "births": 229654,
+      "deaths": 232811,
+      "seconds": 0.7907505000039237,
+      "packetMs": 7.605499995406717
+    },
+    {
+      "second": 34,
+      "green": 57593,
+      "red": 36347,
+      "total": 93940,
+      "births": 235044,
+      "deaths": 241104,
+      "seconds": 0.9321717999991961,
+      "packetMs": 7.497300000977702
+    },
+    {
+      "second": 35,
+      "green": 54283,
+      "red": 37037,
+      "total": 91320,
+      "births": 240449,
+      "deaths": 249129,
+      "seconds": 0.8093781999923522,
+      "packetMs": 6.074000004446134
+    },
+    {
+      "second": 36,
+      "green": 50689,
+      "red": 37655,
+      "total": 88344,
+      "births": 245168,
+      "deaths": 256824,
+      "seconds": 0.7336611000064295,
+      "packetMs": 9.268599998904392
+    },
+    {
+      "second": 37,
+      "green": 46895,
+      "red": 38214,
+      "total": 85109,
+      "births": 249294,
+      "deaths": 264185,
+      "seconds": 0.7331822000123793,
+      "packetMs": 7.951599996886216
+    },
+    {
+      "second": 38,
+      "green": 42444,
+      "red": 38733,
+      "total": 81177,
+      "births": 252757,
+      "deaths": 271580,
+      "seconds": 0.8203823000076227,
+      "packetMs": 9.147099990514107
+    },
+    {
+      "second": 39,
+      "green": 38301,
+      "red": 39155,
+      "total": 77456,
+      "births": 255844,
+      "deaths": 278388,
+      "seconds": 0.7223071000044001,
+      "packetMs": 5.9308000054443255
+    },
+    {
+      "second": 40,
+      "green": 34287,
+      "red": 39515,
+      "total": 73802,
+      "births": 258547,
+      "deaths": 284745,
+      "seconds": 0.6649679999973159,
+      "packetMs": 4.567199997836724
+    },
+    {
+      "second": 41,
+      "green": 30047,
+      "red": 39857,
+      "total": 69904,
+      "births": 260894,
+      "deaths": 290990,
+      "seconds": 0.6367125999968266,
+      "packetMs": 6.1450000066543
+    },
+    {
+      "second": 42,
+      "green": 26231,
+      "red": 40083,
+      "total": 66314,
+      "births": 262947,
+      "deaths": 296633,
+      "seconds": 0.5416112999955658,
+      "packetMs": 7.897199990111403
+    },
+    {
+      "second": 43,
+      "green": 22671,
+      "red": 40158,
+      "total": 62829,
+      "births": 264702,
+      "deaths": 301873,
+      "seconds": 0.5249254000082146,
+      "packetMs": 6.966200002352707
+    },
+    {
+      "second": 44,
+      "green": 19386,
+      "red": 40170,
+      "total": 59556,
+      "births": 266125,
+      "deaths": 306569,
+      "seconds": 0.4384665999969002,
+      "packetMs": 4.432500005350448
+    },
+    {
+      "second": 45,
+      "green": 16809,
+      "red": 39985,
+      "total": 56794,
+      "births": 267845,
+      "deaths": 311051,
+      "seconds": 0.38516030000755563,
+      "packetMs": 3.394500003196299
+    },
+    {
+      "second": 46,
+      "green": 14769,
+      "red": 39691,
+      "total": 54460,
+      "births": 269561,
+      "deaths": 315101,
+      "seconds": 0.3324454999965383,
+      "packetMs": 4.490099992835894
+    },
+    {
+      "second": 47,
+      "green": 12818,
+      "red": 39319,
+      "total": 52137,
+      "births": 270994,
+      "deaths": 318857,
+      "seconds": 0.396717700001318,
+      "packetMs": 6.906700000399724
+    },
+    {
+      "second": 48,
+      "green": 10928,
+      "red": 38810,
+      "total": 49738,
+      "births": 272101,
+      "deaths": 322363,
+      "seconds": 0.3316167999873869,
+      "packetMs": 3.0261000065365806
+    },
+    {
+      "second": 49,
+      "green": 9313,
+      "red": 38181,
+      "total": 47494,
+      "births": 272983,
+      "deaths": 325489,
+      "seconds": 0.31580969999777153,
+      "packetMs": 4.041399995912798
+    },
+    {
+      "second": 50,
+      "green": 7813,
+      "red": 37448,
+      "total": 45261,
+      "births": 273782,
+      "deaths": 328521,
+      "seconds": 0.40147770001203753,
+      "packetMs": 3.044099998078309
+    },
+    {
+      "second": 51,
+      "green": 6434,
+      "red": 36614,
+      "total": 43048,
+      "births": 274389,
+      "deaths": 331341,
+      "seconds": 0.36163529999612365,
+      "packetMs": 3.603999997721985
+    },
+    {
+      "second": 52,
+      "green": 5341,
+      "red": 35591,
+      "total": 40932,
+      "births": 274822,
+      "deaths": 333890,
+      "seconds": 0.2724017000000458,
+      "packetMs": 3.253800008678809
+    },
+    {
+      "second": 53,
+      "green": 4398,
+      "red": 34517,
+      "total": 38915,
+      "births": 275206,
+      "deaths": 336291,
+      "seconds": 0.32025819999398664,
+      "packetMs": 3.4524999937275425
+    },
+    {
+      "second": 54,
+      "green": 3580,
+      "red": 33346,
+      "total": 36926,
+      "births": 275520,
+      "deaths": 338594,
+      "seconds": 0.6385299999965355,
+      "packetMs": 5.3703000012319535
+    },
+    {
+      "second": 55,
+      "green": 2974,
+      "red": 31980,
+      "total": 34954,
+      "births": 275767,
+      "deaths": 340813,
+      "seconds": 0.741931199998362,
+      "packetMs": 5.065599994850345
+    },
+    {
+      "second": 56,
+      "green": 2560,
+      "red": 30571,
+      "total": 33131,
+      "births": 276037,
+      "deaths": 342906,
+      "seconds": 0.5809592000005068,
+      "packetMs": 4.750599997350946
+    },
+    {
+      "second": 57,
+      "green": 2289,
+      "red": 29095,
+      "total": 31384,
+      "births": 276321,
+      "deaths": 344937,
+      "seconds": 0.29063289999612607,
+      "packetMs": 3.5174999939044937
+    },
+    {
+      "second": 58,
+      "green": 2021,
+      "red": 27541,
+      "total": 29562,
+      "births": 276552,
+      "deaths": 346990,
+      "seconds": 0.2845110000052955,
+      "packetMs": 3.0873999930918217
+    },
+    {
+      "second": 59,
+      "green": 1790,
+      "red": 25975,
+      "total": 27765,
+      "births": 276757,
+      "deaths": 348992,
+      "seconds": 0.14519010001095012,
+      "packetMs": 2.7528999926289544
+    },
+    {
+      "second": 60,
+      "green": 1586,
+      "red": 24360,
+      "total": 25946,
+      "births": 276906,
+      "deaths": 350960,
+      "seconds": 0.1420461000088835,
+      "packetMs": 2.97209998825565
+    }
+  ]
+}

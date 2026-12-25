@@ -1,0 +1,8 @@
+{
+  "requested": 100000,
+  "actual": 107210,
+  "step": 69,
+  "engine": "NVIDIA GeForce RTX 4090 · WebGL 2 · 实际倍率 / 显示帧率",
+  "individual": "消费者 #99624",
+  "errors": []
+}
